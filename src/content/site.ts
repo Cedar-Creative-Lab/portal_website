@@ -5,6 +5,8 @@ export const site = {
   description:
     "Cedar helps brands become part of the way people live, through influencer marketing, global market entry, content, social, paid advertising and events.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://cedarcreativelab.com",
+  /** The test site must not show up in search results. */
+  indexable: process.env.NEXT_PUBLIC_SITE_ENV !== "dev",
   email: "contact@cedarcreativelab.com",
   phone: "+15715280711",
   location: "Austin · Worldwide",

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return {
     title: `${study.name} case study`,
     description: study.description,
-    alternates: { canonical: `/work/${slug}` },
+    alternates: { canonical: `/work/${slug}/` },
     openGraph: {
       type: "article",
       images: [{ url: cover.src.src, width: cover.src.width, height: cover.src.height, alt: cover.alt }],
