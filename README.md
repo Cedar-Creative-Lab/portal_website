@@ -20,6 +20,14 @@ for the test site (see `.env.example`).
 The site is exported as static files, so it has no server features (API routes, logins).
 GitHub Actions runs lint, type checks and a build on every push and pull request.
 
+## Branches and releases
+
+- `develop`: work in progress; feature branches are merged here first
+- `main`: the live site; every push is published to GitHub Pages
+
+Publishing needs Settings → Pages → Source set to "GitHub Actions". After changing the
+custom domain there, re-run the latest workflow on `main` so links use the new address.
+
 ## Where things are
 
 - `src/content/site.ts`: services, figures and contact details
