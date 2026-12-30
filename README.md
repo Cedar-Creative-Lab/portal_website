@@ -18,15 +18,24 @@ Set `NEXT_PUBLIC_SITE_URL` to the public address when building, and `NEXT_PUBLIC
 for the test site (see `.env.example`).
 
 The site is exported as static files, so it has no server features (API routes, logins).
-GitHub Actions runs lint, type checks and a build on every push and pull request.
+## Releases
 
-## Branches and releases
+Work on a feature branch and open a pull request to `main`.
 
-- `develop`: work in progress; feature branches are merged here first
-- `main`: the live site; every push is published to GitHub Pages
+1. **Pull request**: GitHub Actions runs lint, type checks and a build. Once they pass, the
+   result is deployed to the dev site (Cloudflare Pages). There is one dev site, so it shows
+   the most recent pull request that passed.
+2. **Merge**: the push to `main` runs the same checks, then publishes the live site to
+   GitHub Pages.
 
-Publishing needs Settings → Pages → Source set to "GitHub Actions". After changing the
-custom domain there, re-run the latest workflow on `main` so links use the new address.
+Setup, in the repository settings:
+
+- Pages → Source: "GitHub Actions". After changing the custom domain there, re-run the
+  latest workflow on `main` so links use the new address.
+- Secrets and variables → Actions: variables `CLOUDFLARE_ACCOUNT_ID` and
+  `CLOUDFLARE_PROJECT`, and secret `CLOUDFLARE_API_TOKEN` (permission: Cloudflare Pages, Edit).
+  The dev deploy is skipped until the account ID is set. The Cloudflare project's production
+  branch must be `main`.
 
 ## Where things are
 
